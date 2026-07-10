@@ -3,11 +3,12 @@ import json
 
 from playwright.sync_api import sync_playwright
 
-from config import BASE_DOMAIN, SEARCH_API_URL, BATCH_SIZE
+from config import BASE_DOMAIN, SEARCH_API_URL, SEARCH_API_KEY, BATCH_SIZE
 
 _SEARCH_HEADERS = {
     "Content-Type": "application/json",
     "Origin": BASE_DOMAIN,
+    "x-api-key": SEARCH_API_KEY,
 }
 
 _SEARCH_PAYLOAD_BASE: dict = {
@@ -45,6 +46,9 @@ def map_offer(raw: dict) -> dict:
 def _search(ctx, skip: int, limit: int) -> dict:
     payload = json.dumps({**_SEARCH_PAYLOAD_BASE, "limit": limit, "skip": skip})
     resp = ctx.request.post(SEARCH_API_URL, data=payload, headers=_SEARCH_HEADERS)
+    if not resp.ok:
+        # A 401 here means SEARCH_API_KEY no longer matches the site's; see config.py.
+        raise RuntimeError(f"search API returned HTTP {resp.status}")
     return resp.json()
 
 
