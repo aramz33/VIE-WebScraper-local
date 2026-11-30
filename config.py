@@ -3,7 +3,9 @@ from pathlib import Path
 OUTPUT_DIR = Path("output")
 
 BASE_DOMAIN = "https://mon-vie-via.businessfrance.fr"
-SEARCH_API_URL = "https://civiweb-api-prd.azurewebsites.net/api/Offers/search"
+# Read from the page HTML at /offres (Nuxt API_ENDPOINT for Offers). Re-extract if it ever 403s:
+#   curl -s https://mon-vie-via.businessfrance.fr/offres | grep -oE 'API_ENDPOINT:"[^"]+"'
+SEARCH_API_URL = "https://api-mon-vie-via.businessfrance.fr/api/Offers/search"
 # Public frontend key, served to every visitor in the page HTML at /offres (Nuxt API_KEY).
 # Re-extract if it ever 401s:
 #   curl -s https://mon-vie-via.businessfrance.fr/offres | grep -oE 'API_KEY:"[^"]+"'
